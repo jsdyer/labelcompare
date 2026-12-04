@@ -53,7 +53,7 @@ export function normalize(raw,capturedAt,origin='live') {
   if(!p || raw.status===0 || raw.status==='failure') throw new Error('This barcode is not in Open Food Facts. Check the digits or add the product on its website.');
   const code=barcode(p.code||raw.code);
   return {code,name:String(p.product_name_en||p.product_name||'Unnamed product'),brand:String(p.brands||''),
-    quantity:String(p.quantity||''),serving:String(p.serving_size||''),basisUnit:basisUnit(p),
+    quantity:String(p.quantity||''),serving:String(p.serving_size||'').trim(),basisUnit:basisUnit(p),
     ingredients:String(p.ingredients_text_en||p.ingredients_text||''),allergens:tags(p.allergens_tags),traces:tags(p.traces_tags),countries:tags(p.countries_tags),
     categories:String(p.categories||tags(p.categories_tags).join(', ')),labels:String(p.labels||tags(p.labels_tags).join(', ')),
     origins:String(p.origins||''),manufacturing:String(p.manufacturing_places||''),stores:String(p.stores||''),packaging:String(p.packaging_text||p.packaging||''),

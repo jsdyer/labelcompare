@@ -15,6 +15,8 @@ Switch the nutrition basis to compare the source’s normalized 100 g/mL values 
 
 Jump to the nutrition comparison for a visual comparison on a phone or desktop. Each nutrient uses a separate scale. Bars require two or more reported amounts, matching known units, no qualifiers, and a positive maximum. The serving view shows numbers only. Each column links to the product record and identifies its barcode. Small positive amounts retain significant digits even below 0.01.
 
+Open **Compare ingredients, allergens and traces side by side** above the product cards to line up the same fields across labels. Each column links to the source and shows when it was retrieved. Missing tags say “Not reported” even if the ingredient text names an allergen. Check the package directly.
+
 Expand **More label details & photos** on a product card for source categories, label claims, ingredient origins, manufacturing places, stores and packaging. These are reported fields, not independently verified claims. Empty fields remain “Not reported”. Links open the provider’s front, ingredients and nutrition photographs where available, so you can inspect the label itself. A Canada market tag is not proof of Canadian origin. Older receipts may lack these new metadata fields; use **Look up current record** to retrieve them.
 
 **Save receipt JSON** preserves the exact selected source responses and retrieval dates. **Open receipt** reads that file locally. **Export nutrition CSV** uses the selected basis and includes sources, dates and units. The tool keeps comparisons and a temporary lookup cache in memory only; reload starts with the configured defaults. Product names and other source text are rendered as text, not HTML.

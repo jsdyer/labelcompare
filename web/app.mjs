@@ -10,10 +10,36 @@ function download(name,text,type){const url=URL.createObjectURL(new Blob([text],
 function product(record){return normalize(record.raw,record.capturedAt,record.origin||'saved');}
 function add(record){const p=product(record),key=identity(p.code);const existing=records.findIndex(r=>identity(product(r).code)===key);if(existing>=0)records[existing]=record;else{if(records.length>=config.maxProducts)throw new Error(`Your desk holds ${config.maxProducts} labels. Remove one to add another.`);records.push(record);}render();return p;}
 function tagList(values,empty){const node=el('div',undefined,'tag-list');if(values.length)values.forEach(v=>node.append(el('span',v,'tag')));else node.append(el('span',empty,'unknown'));return node;}
+function renderLabels(products){
+  $('label-summary').hidden=!products.length;
+  const head=el('tr');
+  head.append(el('th','Label field'));
+  for(const p of products){
+    const th=el('th');
+    th.scope='col';
+    th.append(link(p.name,p.source),el('small',p.code),el('small','Retrieved '+date(p.capturedAt)));
+    head.append(th);
+  }
+  $('label-head').replaceChildren(head);
+  $('label-body').replaceChildren();
+  for(const [name,read] of [['Reported allergens',p=>p.allergens.join(', ')],['Reported traces',p=>p.traces.join(', ')],['Ingredients',p=>p.ingredients]]){
+    const row=el('tr'),heading=el('th',name);
+    heading.scope='row';
+    row.append(heading);
+    for(const p of products){
+      const value=read(p).trim();
+      row.append(el('td',value||'Not reported',value?'':'missing'));
+    }
+    $('label-body').append(row);
+  }
+}
 function render(){
   const products=records.map(product),basis=$('basis').value;
   $('capacity').textContent=`${products.length} of ${config.maxProducts} comparison slots`;
   $('basis-note').textContent=products.length?comparisonNote(products,basis):'Add a barcode, choose a saved label, or open one of your receipts.';
+  renderLabels(products);
+  const expanded=new Set([...document.querySelectorAll('.product-card details[open]')].map(n=>n.closest('.product-card').dataset.barcode));
+  $('import-json').disabled=busy;
   $('products').replaceChildren();
   if(!products.length)$('products').append(el('p','Your comparison desk is empty. Any food barcode supported by Open Food Facts can be added.','empty'));
   for(const p of products){
@@ -24,7 +50,7 @@ function render(){
     const title=el('div');title.append(el('p',p.brand||'Brand not recorded','brand'),el('h3',p.name),el('span',p.code,'code'));intro.append(title);card.append(intro);
     const dl=el('dl');for(const [label,value] of [['Package',p.quantity||'Not reported'],['Serving',p.serving||'Not reported'],['Nutrition basis',p.basisUnit?`100 ${p.basisUnit}`:'100 g/mL · unit unknown'],['Markets reported',p.countries.join(', ')||'Not reported']]){const cell=el('div');cell.append(el('dt',label),el('dd',value));dl.append(cell);}card.append(dl);
     card.append(el('h4','Ingredients'),el('p',p.ingredients||'Ingredient list not reported.','ingredients'+(!p.ingredients?' unknown':'')),el('h4','Reported allergens'),tagList(p.allergens,'No allergen data listed'),el('h4','Reported traces'),tagList(p.traces,'No trace data listed'));
-    const details=el('details',undefined,'label-details');details.append(el('summary','More label details & photos'));
+    const details=el('details',undefined,'label-details');details.open=expanded.has(p.code);details.append(el('summary','More label details & photos'));
     const extra=el('dl');for(const [label,value] of [['Categories',p.categories],['Label claims',p.labels],['Ingredient origins',p.origins],['Manufacturing places',p.manufacturing],['Stores reported',p.stores],['Packaging',p.packaging]]){const cell=el('div');cell.append(el('dt',label),el('dd',value||'Not reported',value?'':'unknown'));extra.append(cell);}details.append(extra);
     const photos=el('div',undefined,'photo-links');p.photos.forEach(photo=>photos.append(link(photo.label,photo.url)));if(!p.photos.length)photos.append(el('span','No label photos in this record.','unknown'));details.append(el('h4','Source photographs'),photos,el('p','Open the original label photos to check the transcription. Claims, origins and store listings are contributor records, not independent verification.','small-note'));card.append(details);
     const source=el('p',undefined,'source-line');source.append(el('span',`Retrieved ${date(p.capturedAt)} · Edited ${date(p.updatedAt)}`),link('Read source label',p.source));card.append(source);

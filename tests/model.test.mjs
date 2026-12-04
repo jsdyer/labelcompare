@@ -45,3 +45,8 @@ test('compact units and identical serving descriptions are handled explicitly',(
   assert.equal(basisUnit({serving_size:'30g (25mL)'}),null);
   assert.doesNotMatch(comparisonNote([{serving:'20 g'},{serving:'20 g'}],'serving'),/differ/);
 });
+
+test('blank serving descriptions never unlock per-serving values', ()=>{
+  const p=normalize({product:{code:'12345678',serving_size:'   ',nutriments:{fat_serving:5}}});
+  assert.equal(amount(p,{id:'fat'},'serving'),null);
+});

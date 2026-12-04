@@ -37,13 +37,25 @@ def main():
                 page.set_viewport_size({'width':320,'height':800})
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 page.set_viewport_size({'width':1280,'height':1000})
+                if expected:
+                    page.locator('#label-summary summary').click()
+                    assert page.locator('#label-head a').count()==expected
+                    assert page.locator('#label-body td').count()==3*expected
+                    assert all(v.strip() for v in page.locator('#label-body td').all_text_contents())
+                    page.set_viewport_size({'width':320,'height':800})
+                    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                    page.set_viewport_size({'width':1280,'height':1000})
+                    page.locator('.label-details summary').first.click()
                 page.locator('#basis').select_option('serving')
+                if expected:
+                    assert page.locator('.label-details').first.evaluate('(node)=>node.open')
                 assert not page.locator('#bar-note').is_visible() and not page.locator('.amount-track').count()
                 if expected: assert 'serving' in page.locator('#basis-note').inner_text().lower()
                 page.locator('#basis').select_option('per100')
                 if saved['records']:
                     page.locator('#clear').click()
                     assert page.locator('.product-card').count()==0
+                    assert page.locator('#label-summary').is_hidden()
                     response=json.loads((ROOT/'tests/fixtures/milk.json').read_text())['raw']
                     page.route('https://world.openfoodfacts.org/api/v3/product/**',lambda route:route.fulfill(status=200,content_type='application/json',body=json.dumps(response),headers={'Access-Control-Allow-Origin':'*'}))
                     page.locator('#barcode').fill('68700104060')

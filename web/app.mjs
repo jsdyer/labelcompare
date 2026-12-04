@@ -1,4 +1,4 @@
-import {visibleNutrients,barcode,identity,normalize,amount,formatAmount,comparisonNote,validateConfig,productURL,csv,validateReceipt} from './model.mjs';
+import {comparisonBars,visibleNutrients,barcode,identity,normalize,amount,formatAmount,comparisonNote,validateConfig,productURL,csv,validateReceipt} from './model.mjs';
 const $=id=>document.getElementById(id);
 let config,records=[],examples=[],busy=false,requestTimes=[];
 const cache=new Map();
@@ -19,7 +19,7 @@ function render(){
   for(const p of products){
     const card=el('article',undefined,'product-card');card.dataset.barcode=p.code;
     const top=el('div',undefined,'card-top');top.append(el('span',p.origin==='live'?'Live lookup':p.origin==='imported'?'Imported receipt':'Saved label','origin'));
-    const remove=el('button','Remove','remove');remove.setAttribute('aria-label',`Remove ${p.name}`);remove.onclick=()=>{records=records.filter(r=>identity(product(r).code)!==identity(p.code));render();message(`${p.name} removed.`);};top.append(remove);card.append(top);
+    const remove=el('button','Remove','remove');remove.setAttribute('aria-label',`Remove ${p.name}`);remove.disabled=busy;remove.onclick=()=>{records=records.filter(r=>identity(product(r).code)!==identity(p.code));render();message(`${p.name} removed.`);};top.append(remove);card.append(top);
     const intro=el('div',undefined,'product-intro');if(p.image){const img=el('img');img.className='product-image';img.src=p.image;img.alt=`${p.name} packaging, Open Food Facts contributors`;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();intro.append(img);}
     const title=el('div');title.append(el('p',p.brand||'Brand not recorded','brand'),el('h3',p.name),el('span',p.code,'code'));intro.append(title);card.append(intro);
     const dl=el('dl');for(const [label,value] of [['Package',p.quantity||'Not reported'],['Serving',p.serving||'Not reported'],['Nutrition basis',p.basisUnit?`100 ${p.basisUnit}`:'100 g/mL · unit unknown'],['Markets reported',p.countries.join(', ')||'Not reported']]){const cell=el('div');cell.append(el('dt',label),el('dd',value));dl.append(cell);}card.append(dl);
@@ -30,8 +30,33 @@ function render(){
     const source=el('p',undefined,'source-line');source.append(el('span',`Retrieved ${date(p.capturedAt)} · Edited ${date(p.updatedAt)}`),link('Read source label',p.source));card.append(source);
     const refresh=el('button','Look up current record','refresh');refresh.disabled=busy;refresh.onclick=()=>lookup(p.code,true);card.append(refresh);$('products').append(card);
   }
-  const head=el('tr');head.append(el('th','Nutrient'));products.forEach(p=>{const th=el('th',p.name);th.scope='col';th.append(el('small',basis==='serving'?(p.serving||'Serving size missing'):`Per 100 ${p.basisUnit||'g/mL · unit unknown'}`));head.append(th);});$('nutrition-head').replaceChildren(head);$('nutrition-body').replaceChildren();
-  visibleNutrients(products).forEach(n=>{const row=el('tr');const label=el('th',n.name+' ('+n.unit+')');label.scope='row';row.append(label);products.forEach(p=>{const value=amount(p,n,basis);const qualifier=value!==null?p.nutrients[n.id].modifier:'';const cell=el('td',qualifier+formatAmount(value),value===null?'missing':undefined);row.append(cell);});$('nutrition-body').append(row);});
+  const head=el('tr');head.append(el('th','Nutrient'));products.forEach(p=>{const th=el('th');th.append(link(p.name,p.source),el('small',p.code));th.scope='col';th.append(el('small',basis==='serving'?(p.serving||'Serving size missing'):`Per 100 ${p.basisUnit||'g/mL · unit unknown'}`));head.append(th);});$('nutrition-head').replaceChildren(head);$('nutrition-body').replaceChildren();
+  let hasBars=false;
+  for(const n of visibleNutrients(products)){
+    const row=el('tr'), label=el('th',n.name+' ('+n.unit+')');
+    label.scope='row';
+    row.append(label);
+    const bars=comparisonBars(products,n,basis);
+    products.forEach((p,i)=>{
+      const value=amount(p,n,basis);
+      const qualifier=value!==null?p.nutrients[n.id].modifier:'';
+      const cell=el('td',qualifier+formatAmount(value),value===null?'missing':undefined);
+      if(bars && bars[i]!==null){
+        hasBars=true;
+        const track=el('span',undefined,'amount-track'), fill=el('span');
+        track.setAttribute('aria-hidden','true');
+        fill.style.width=(100*bars[i])+'%';
+        track.append(fill);
+        cell.append(track);
+      }
+      row.append(cell);
+    });
+    $('nutrition-body').append(row);
+  }
+  $('bar-note').hidden=!hasBars;
+  $('nutrient-jump').hidden=!products.length;
+  $('import-json').disabled=busy;
+  for(const b of $('examples').children)b.disabled=busy;
   $('export-json').disabled=!records.length;$('export-csv').disabled=!records.length;$('add-product').disabled=busy;$('clear').disabled=busy;
 }
 async function lookup(value,refresh=false){
@@ -51,7 +76,7 @@ async function lookup(value,refresh=false){
     if(!response.ok)throw new Error(`Open Food Facts is unavailable (HTTP ${response.status}). Your current comparison is preserved; try again later.`);
     const raw=await response.json(),record={raw,capturedAt:new Date().toISOString(),origin:'live'};
     const p=normalize(raw,record.capturedAt,'live');if(identity(p.code)!==key)throw new Error('The provider returned a different barcode; the record was not added.');
-    add(record);cache.set(key,record);$('barcode').value='';message(`${p.name} added. Source records can differ from the package in your hand.`);
+    add(record);cache.set(key,record);if(!refresh && $('barcode').value===value)$('barcode').value='';message(`${p.name} added. Source records can differ from the package in your hand.`);
   }catch(error){message(error.name==='TimeoutError'?'The lookup timed out. Your current comparison is preserved.':error.message==='Failed to fetch'?'The lookup could not connect. Use a saved label or receipt, or try again later.':error.message,true);}
   finally{busy=false;render();}
 }

@@ -37,8 +37,13 @@ export function basisUnit(p) {
   const basis=String(p.nutrition_data_per||'').toLowerCase();
   if(basis==='100ml') return 'mL';
   const serving=String(p.serving_size||'').toLowerCase();
-  if (/\bml\b/.test(serving)) return 'mL';
-  if (/\bg\b/.test(serving)) return 'g';
+  const volume=/(?:^|[^a-z])ml\b/.test(serving);
+  const mass=/(?:^|[^a-z])g\b/.test(serving);
+  if (volume && mass) return null;
+  if (volume) return 'mL';
+  if (mass) return 'g';
+  if (p.serving_quantity_unit?.toLowerCase?.()==='ml') return 'mL';
+  if (p.serving_quantity_unit?.toLowerCase?.()==='g') return 'g';
   if (p.product_quantity_unit==='ml') return 'mL';
   if (p.product_quantity_unit==='g') return 'g';
   return null;
@@ -63,10 +68,28 @@ export function amount(product,nutrient,basis='per100') {
   const value=number(product.nutrients?.[nutrient.id]?.[basis]);
   return value===null?null:value*(nutrient.factor||1);
 }
-export function formatAmount(value) { return value===null?'Not reported':new Intl.NumberFormat('en-CA',{maximumFractionDigits:2}).format(value); }
+const regular = new Intl.NumberFormat('en-CA',{maximumFractionDigits:2});
+const small = new Intl.NumberFormat('en-CA',{maximumSignificantDigits:3});
+export function formatAmount(value) {
+  if (value===null) return 'Not reported';
+  return (value>0 && value<0.01 ? small : regular).format(value);
+}
+export function comparisonBars(products,nutrient,basis) {
+  if (basis!=='per100') return null;
+  const values=products.map(p=>amount(p,nutrient,basis));
+  const reported=products.filter((_,i)=>values[i]!==null);
+  if (reported.length<2 || !reported[0].basisUnit ||
+      reported.some(p=>p.basisUnit!==reported[0].basisUnit || p.nutrients[nutrient.id].modifier)) return null;
+  const max=Math.max(...values.filter(v=>v!==null));
+  return max ? values.map(v=>v===null ? null : v/max) : null;
+}
 export function visibleNutrients(products) { return NUTRIENTS.filter(n=>!n.optional||products.some(p=>amount(p,n,'per100')!==null||amount(p,n,'serving')!==null)); }
 export function comparisonNote(products,basis) {
-  if(basis==='serving') return 'Each column uses its own reported serving. Serving sizes differ; these amounts are not an equal-portion comparison.';
+  if(basis==='serving') {
+    if(products.some(p=>!p.serving)) return 'Serving amounts need a reported serving size. Columns without one show “Not reported”. Check each portion before comparing.';
+    if(new Set(products.map(p=>p.serving.trim().toLowerCase())).size>1) return 'Serving sizes differ or use different descriptions. Check each column’s portion before comparing.';
+    return 'Amounts use the serving printed above each column. Check the package for the portion you use.';
+  }
   const units=new Set(products.map(p=>p.basisUnit));
   if(units.has(null)) return 'Some records do not establish grams or millilitres. Their source-normalized 100 g/mL values are shown without assuming a unit.';
   if(units.size>1) return 'This comparison mixes 100 g and 100 mL. Mass and volume are not interchangeable; no density conversion is applied.';

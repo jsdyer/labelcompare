@@ -1,7 +1,7 @@
 """Exercise real retained labels and arbitrary barcode lookup at a project subpath."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-import json
+import json, os
 from pathlib import Path
 import shutil
 import tempfile
@@ -23,7 +23,7 @@ def main():
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':1000})
+                browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'));page=browser.new_page(viewport={'width':1280,'height':1000})
                 errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                 page.route('**/assets/tool-metrics.js',lambda route:route.fulfill(status=200,body=''))
                 page.goto(f'http://127.0.0.1:{server.server_port}/labelcompare/')
@@ -31,8 +31,15 @@ def main():
                 expected=len(config['initialBarcodes'])
                 assert page.locator('.product-card').count()==expected
                 assert f'{expected} of {config["maxProducts"]}' in page.locator('#capacity').inner_text()
+                assert page.locator('#nutrition-head a').count()==expected
+                assert page.locator('#nutrition-head a').first.get_attribute('href').startswith('https://world.openfoodfacts.org/product/')
+                assert page.locator('#bar-note').is_visible()==(page.locator('.amount-track').count()>0)
+                page.set_viewport_size({'width':320,'height':800})
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.set_viewport_size({'width':1280,'height':1000})
                 page.locator('#basis').select_option('serving')
-                assert 'Serving sizes differ' in page.locator('#basis-note').inner_text()
+                assert not page.locator('#bar-note').is_visible() and not page.locator('.amount-track').count()
+                if expected: assert 'serving' in page.locator('#basis-note').inner_text().lower()
                 page.locator('#basis').select_option('per100')
                 if saved['records']:
                     page.locator('#clear').click()

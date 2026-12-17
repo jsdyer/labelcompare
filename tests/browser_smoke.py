@@ -100,6 +100,16 @@ def main():
                 page.locator('#rh-clear').click()
                 page.locator('#rh-load').click()
                 assert '2 recorded purchases' in page.locator('#rh-count').inner_text()
+                own='coolcode:labelcompare:receipt-history:v1'
+                old='coolcode:undefined:receipt-history:v1'
+                saved=page.evaluate('key=>localStorage.getItem(key)',own)
+                assert saved and page.evaluate('key=>localStorage.getItem(key)',old) is None
+                page.evaluate('([key,value])=>localStorage.setItem(key,value)',[old,saved])
+                page.locator('#rh-recover').evaluate('el=>el.click()')
+                assert '2 recorded purchases' in page.locator('#rh-count').inner_text()
+                page.locator('#rh-forget').click()
+                assert page.evaluate('key=>localStorage.getItem(key)',own) is None
+                assert page.evaluate('key=>localStorage.getItem(key)',old)==saved
                 page.screenshot(path=str(screenshots/'desktop.png'),full_page=True)
                 page.set_viewport_size({'width':390,'height':844})
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')

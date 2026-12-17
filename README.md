@@ -5,6 +5,7 @@ A public browser tool for comparing food labels by barcode. [Open Label Compare]
 <!-- coolcode:guide -->
 Enter any food barcode to compare nutrition, including reported vitamins and minerals, ingredients and allergens. Inspect original label photos and additional product details. Switch between source-normalized 100 g/mL and each product’s own serving, then save a dated JSON receipt to reopen later; missing fields never become zero or an allergy-free claim.
 You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request.
+Compare the earliest and latest matching receipts in Price Atlas to separate a price change from a package change.
 <!-- /coolcode:guide -->
 
 ## Use it
@@ -86,3 +87,9 @@ Uses standard Python and browser JavaScript; no runtime dependencies. The defaul
 Use the new history form to transcribe actual purchase records: comparison group, optional barcode, date, store, package quantity, purchased pack count, total paid, tax basis and optional evidence/promotion reference. Confirm the entry came from an actual receipt. No receipt images or personal payment data are uploaded. The tool normalizes compatible mass/volume/count units and compares the earliest/latest observations within the same group and tax basis. Smaller packages are labelled as recorded observations, not proof of a manufacturer-wide change; flavours, formats, stores and promotions can differ. Zero-price records do not produce misleading percentage increases.
 
 History is retained only on explicit Save, using `coolcode:labelcompare:receipt-history:v1`. Load, remove, clear, export and import are separate actions; removal from the current session does not overwrite stored history until saved. The JSON schema `coolcode-receipt-history-v1` is interoperable between Basket Math and Label Compare, validates up to 5,000 records and merges by record ID. This local history requires no API, key, schedule or Worker change.
+
+### Keeping purchases separate
+
+The saved list uses the explicit key `coolcode:labelcompare:receipt-history:v1`. Early releases shared `coolcode:undefined:receipt-history:v1` across two tools. No older purchases are loaded on startup or by Save, Load or Delete. Choose Recover older receipts to read that separate shared list into this session. Save only after reviewing entries. Neither recovery nor deletion of a per-tool list alters the shared copy. If another list already replaced it, an older export may still be available on your device.
+
+Confirm variants with mismatched barcodes before comparing them. The optional [Price Atlas comparison](https://coolcode.ca/priceatlas/shrinkflation/) uses a one-time tab handoff of two records, limited to dates, comparison group, barcode, size, unit, pack count, CAD total, tax basis and confirmation. It excludes store, evidence notes and IDs. The receiver removes the tab payload when opened and rejects transfers older than two minutes. Use Export history JSON before navigating away to keep unsaved data. No server, schedule or API change is required.

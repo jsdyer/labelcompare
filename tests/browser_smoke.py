@@ -28,6 +28,55 @@ def main():
                 page.route('**/assets/tool-metrics.js',lambda route:route.fulfill(status=200,body=''))
                 page.goto(f'http://127.0.0.1:{server.server_port}/labelcompare/')
                 page.locator('#status').filter(has_text='saved labels loaded').wait_for()
+                page.route('**/api/status',lambda route:route.fulfill(json={'configured':{}},headers={'Access-Control-Allow-Origin':'*'}))
+                page.locator('#second-source summary').click()
+                page.locator('#check-availability').filter(has_text='unavailable').wait_for()
+                page.locator('#check-example').click()
+                assert page.locator('#check-second').is_hidden()
+                assert page.locator('#sample-page').is_visible()
+                page.locator('#second-source summary').click()
+                page.unroute('**/api/status')
+                checks=[]
+                def gateway(route):
+                    headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET, POST, OPTIONS'}
+                    if route.request.method=='OPTIONS':
+                        route.fulfill(status=204,headers=headers)
+                        return
+                    if route.request.url.endswith('/status'):
+                        route.fulfill(json={"configured":{"labelcompare":True}},headers=headers)
+                        return
+                    checks.append(route.request.post_data_json)
+                    route.fulfill(json={'fetched_at':'2026-12-17T12:00:00Z','data':{
+                        'barcode':'8000500227848','title':'Secondary test record','flagged':['Milk'],
+                        'qualified':['dairy'],'evidence':[{'ingredient':'<img onerror=fail>','flags':['Milk'],'source':'Test package'}],
+                        'provenance':[{'key':'backfillNutrientsProcessed','value':False}], 'traces':'Mock trace statement'
+                    }},headers=headers)
+                page.route('https://coolcode-visitor-api.jeffdyer.workers.dev/api/**',gateway)
+                page.locator('#second-source summary').click()
+                page.locator('#check-example').click()
+                page.locator('#check-second').wait_for()
+                assert not checks and 'NutriGraphAPI' in page.locator('#sample-page').inner_text()
+                page.locator('#check-code').fill('8000500227849')
+                assert page.locator('#check-second').is_disabled() and not checks
+                page.locator('#check-example').click()
+                page.locator('#check-second').click()
+                page.locator('#second-result').filter(has_text='Secondary test record').wait_for()
+                assert checks==[{'barcode':'8000500227848'}]
+                assert page.locator('#second-result img').count()==0
+                assert 'Mock trace statement' in page.locator('#second-result').inner_text()
+                assert 'backfillNutrientsProcessed · false' in page.locator('#second-result').inner_text()
+                assert 'Additional AI analysis · dairy' in page.locator('#second-result').inner_text()
+                assert page.evaluate("!JSON.stringify(localStorage).includes('Mock trace statement')")
+                if config['initialBarcodes']:
+                    for target in ('#export-json','#export-csv'):
+                        with page.expect_download() as captured:
+                            page.locator(target).click()
+                        assert 'Secondary test record' not in captured.value.path().read_text()
+                page.set_viewport_size({'width':320,'height':800})
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.locator('#second-source summary').click()
+                page.wait_for_function("document.getElementById('second-result').textContent===''")
+                page.set_viewport_size({'width':1280,'height':1000})
                 expected=len(config['initialBarcodes'])
                 assert page.locator('.product-card').count()==expected
                 assert f'{expected} of {config["maxProducts"]}' in page.locator('#capacity').inner_text()

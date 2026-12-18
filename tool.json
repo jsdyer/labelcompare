@@ -8,7 +8,10 @@
     "barcodes",
     "nutrition",
     "ingredients",
-    "allergens"
+    "allergens",
+    "GTIN",
+    "check digit",
+    "NutriGraphAPI"
   ],
   "icon": "shopping-basket",
   "url": "/labelcompare/",
@@ -17,6 +20,6 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Live Open Food Facts barcode lookups, dated starter labels and local receipt comparisons. Optional private receipt history compares dated package quantities and actual prices."
+    "detail": "Compare live and saved Open Food Facts labels, check GTIN digits locally and follow a NutriGraphAPI example. Optional receipt history stays on your device."
   }
 }

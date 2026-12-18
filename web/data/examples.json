@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "tool": "labelcompare",
-  "capturedAt": "2026-11-23T05:20:40.293034Z",
+  "capturedAt": "2026-12-18T03:09:05.624482Z",
   "attribution": "Open Food Facts contributors",
   "dataLicense": "https://opendatacommons.org/licenses/odbl/1-0/",
   "records": [
@@ -12,6 +12,21 @@
         "product": {
           "allergens_tags": [],
           "brands": "Pepsi",
+          "categories": "Diet cola soft drink",
+          "categories_tags": [
+            "en:beverages-and-beverages-preparations",
+            "en:beverages",
+            "en:non-alcoholic-beverages",
+            "en:soft-drinks",
+            "en:artificially-sweetened-beverages",
+            "en:carbonated-drinks",
+            "en:flavoured-soft-drinks",
+            "en:diet-beverages",
+            "en:sodas",
+            "en:colas",
+            "en:diet-sodas",
+            "en:diet-cola-soft-drink"
+          ],
           "code": "0069000019832",
           "countries_tags": [
             "en:canada",
@@ -19,9 +34,18 @@
             "en:united-states"
           ],
           "image_front_small_url": "https://images.openfoodfacts.org/images/products/006/900/001/9832/front_en.20.200.jpg",
+          "image_front_url": "https://images.openfoodfacts.org/images/products/006/900/001/9832/front_en.20.400.jpg",
+          "image_ingredients_url": "https://images.openfoodfacts.org/images/products/006/900/001/9832/ingredients_en.23.400.jpg",
+          "image_nutrition_url": "https://images.openfoodfacts.org/images/products/006/900/001/9832/nutrition_en.26.400.jpg",
           "ingredients_text": "Carbonated water, Caramel colour, Phosphoric acid, Aspartame (phenylalanine), Sodium benzoate, Caffeine, Natural flavours, Acesulfame potassium, Citric acid, Dimethylpolysiloxane",
           "ingredients_text_en": "Carbonated water, Caramel colour, Phosphoric acid, Aspartame (phenylalanine), Sodium benzoate, Caffeine, Natural flavours, Acesulfame potassium, Citric acid, Dimethylpolysiloxane",
+          "labels": "COR Kosher",
+          "labels_tags": [
+            "en:kosher",
+            "en:cor-kosher"
+          ],
           "last_modified_t": 1774554903,
+          "manufacturing_places": "",
           "nutriments": {
             "added-sugars": 0,
             "added-sugars_100g": 0,
@@ -92,6 +116,9 @@
           "nutrition_data": "on",
           "nutrition_data_per": "100ml",
           "nutrition_data_prepared_per": "100g",
+          "origins": "Bottled in Canada",
+          "packaging": "Plastic,Bottle",
+          "packaging_text": "",
           "product_name": "DIET PEPSI",
           "product_name_en": "DIET PEPSI",
           "product_quantity": 591,
@@ -99,6 +126,7 @@
           "quantity": "591 mL",
           "serving_quantity_unit": "ml",
           "serving_size": "1 bottle (591 ml)",
+          "stores": "Dollarama, Shopper's Drug Mart",
           "traces_tags": []
         },
         "result": {
@@ -126,9 +154,9 @@
           }
         ]
       },
-      "sourceUrl": "https://world.openfoodfacts.org/api/v3/product/069000019832?fields=code%2Cproduct_name%2Cproduct_name_en%2Cbrands%2Cquantity%2Cserving_size%2Cnutrition_data_per%2Cnutriments%2Cingredients_text%2Cingredients_text_en%2Callergens_tags%2Ctraces_tags%2Ccountries_tags%2Cimage_front_small_url%2Clast_modified_t%2Cproduct_quantity_unit%2Cserving_quantity_unit&lc=en&cc=ca",
-      "sha256": "a2e814fce9836f96900a91b98ee0375f1fee2633224ce6ebf0f0b1ff28a1203f",
-      "capturedAt": "2026-11-23T05:20:24.285107Z"
+      "sourceUrl": "https://world.openfoodfacts.org/api/v3/product/069000019832?fields=code%2Cproduct_name%2Cproduct_name_en%2Cbrands%2Cquantity%2Cserving_size%2Cnutrition_data_per%2Cnutriments%2Cingredients_text%2Cingredients_text_en%2Callergens_tags%2Ctraces_tags%2Ccountries_tags%2Ccategories%2Ccategories_tags%2Clabels%2Clabels_tags%2Corigins%2Cmanufacturing_places%2Cstores%2Cpackaging_text%2Cpackaging%2Cimage_front_small_url%2Cimage_front_url%2Cimage_ingredients_url%2Cimage_nutrition_url%2Clast_modified_t%2Cproduct_quantity_unit%2Cserving_quantity_unit&lc=en&cc=ca",
+      "sha256": "dc37d858a55e69407ea466ae81cff082c8dcf811e9a439f830db591ad42b064d",
+      "capturedAt": "2026-12-18T03:08:42.936244Z"
     },
     {
       "raw": {
@@ -137,15 +165,35 @@
         "product": {
           "allergens_tags": [],
           "brands": "Coca-Cola",
+          "categories": "Colas, Sweetened beverages",
+          "categories_tags": [
+            "en:beverages-and-beverages-preparations",
+            "en:beverages",
+            "en:non-alcoholic-beverages",
+            "en:soft-drinks",
+            "en:carbonated-drinks",
+            "en:flavoured-soft-drinks",
+            "en:sodas",
+            "en:colas",
+            "en:sweetened-beverages"
+          ],
           "code": "04963406",
           "countries_tags": [
             "en:spain",
             "en:united-states"
           ],
           "image_front_small_url": "https://images.openfoodfacts.org/images/products/000/000/496/3406/front_en.185.200.jpg",
+          "image_front_url": "https://images.openfoodfacts.org/images/products/000/000/496/3406/front_en.185.400.jpg",
+          "image_ingredients_url": "https://images.openfoodfacts.org/images/products/000/000/496/3406/ingredients_en.32.400.jpg",
+          "image_nutrition_url": "https://images.openfoodfacts.org/images/products/000/000/496/3406/nutrition_en.187.400.jpg",
           "ingredients_text": "carbonated water, high fructose corn syrup, caramel color, phosphoric acid, natural flavors, caffeine",
           "ingredients_text_en": "carbonated water, high fructose corn syrup, caramel color, phosphoric acid, natural flavors, caffeine",
+          "labels": "Kosher",
+          "labels_tags": [
+            "en:kosher"
+          ],
           "last_modified_t": 1793195703,
+          "manufacturing_places": "",
           "nutriments": {
             "added-sugars": 10.9859154929577,
             "added-sugars_100g": 10.9859154929577,
@@ -320,6 +368,9 @@
           "nutrition_data": "on",
           "nutrition_data_per": "100ml",
           "nutrition_data_prepared_per": "100g",
+          "origins": "",
+          "packaging": "Can - metal",
+          "packaging_text": "",
           "product_name": "Coke Original Taste",
           "product_name_en": "Coke Original Taste",
           "product_quantity": 100,
@@ -327,6 +378,7 @@
           "quantity": "100.00 g",
           "serving_quantity_unit": "ml",
           "serving_size": "12 fl oz (355 ml)",
+          "stores": "",
           "traces_tags": []
         },
         "result": {
@@ -337,9 +389,9 @@
         "status": "success",
         "warnings": []
       },
-      "sourceUrl": "https://world.openfoodfacts.org/api/v3/product/04963406?fields=code%2Cproduct_name%2Cproduct_name_en%2Cbrands%2Cquantity%2Cserving_size%2Cnutrition_data_per%2Cnutriments%2Cingredients_text%2Cingredients_text_en%2Callergens_tags%2Ctraces_tags%2Ccountries_tags%2Cimage_front_small_url%2Clast_modified_t%2Cproduct_quantity_unit%2Cserving_quantity_unit&lc=en&cc=ca",
-      "sha256": "822bf5c2cfb7111ac245e643991ca46f61733189881fb6d666b1a5e34b1d9930",
-      "capturedAt": "2026-11-23T05:20:32.346509Z"
+      "sourceUrl": "https://world.openfoodfacts.org/api/v3/product/04963406?fields=code%2Cproduct_name%2Cproduct_name_en%2Cbrands%2Cquantity%2Cserving_size%2Cnutrition_data_per%2Cnutriments%2Cingredients_text%2Cingredients_text_en%2Callergens_tags%2Ctraces_tags%2Ccountries_tags%2Ccategories%2Ccategories_tags%2Clabels%2Clabels_tags%2Corigins%2Cmanufacturing_places%2Cstores%2Cpackaging_text%2Cpackaging%2Cimage_front_small_url%2Cimage_front_url%2Cimage_ingredients_url%2Cimage_nutrition_url%2Clast_modified_t%2Cproduct_quantity_unit%2Cserving_quantity_unit&lc=en&cc=ca",
+      "sha256": "cc54539b8480441aab4571202c34fc9e808f9002b7b52643acf4d1e22a0e27dc",
+      "capturedAt": "2026-12-18T03:08:50.713973Z"
     },
     {
       "raw": {
@@ -348,15 +400,39 @@
         "product": {
           "allergens_tags": [],
           "brands": "Coca-Cola",
+          "categories": "Caffeinated colas, Diet cola soft drink",
+          "categories_tags": [
+            "en:beverages-and-beverages-preparations",
+            "en:beverages",
+            "en:non-alcoholic-beverages",
+            "en:soft-drinks",
+            "en:artificially-sweetened-beverages",
+            "en:carbonated-drinks",
+            "en:flavoured-soft-drinks",
+            "en:diet-beverages",
+            "en:sodas",
+            "en:colas",
+            "en:diet-sodas",
+            "en:caffeinated-colas",
+            "en:diet-cola-soft-drink"
+          ],
           "code": "5000112519945",
           "countries_tags": [
             "en:portugal",
             "en:united-states"
           ],
           "image_front_small_url": "https://images.openfoodfacts.org/images/products/500/011/251/9945/front_en.5.200.jpg",
+          "image_front_url": "https://images.openfoodfacts.org/images/products/500/011/251/9945/front_en.5.400.jpg",
+          "image_ingredients_url": "https://images.openfoodfacts.org/images/products/500/011/251/9945/ingredients_en.16.400.jpg",
+          "image_nutrition_url": "https://images.openfoodfacts.org/images/products/500/011/251/9945/nutrition_en.7.400.jpg",
           "ingredients_text": "water, carbon dioxide, caramel coloring E-150d, acidulant phosphoric acid, sweeteners (sodium cyclamate, acesulfame K, aspartame and enzymatically produced steviol glycosides), natural flavors, caffeine flavoring, and acidity regulator (sodium citrates). Contains a source of phenylalanine.",
           "ingredients_text_en": "water, carbon dioxide, caramel coloring E-150d, acidulant phosphoric acid, sweeteners (sodium cyclamate, acesulfame K, aspartame and enzymatically produced steviol glycosides), natural flavors, caffeine flavoring, and acidity regulator (sodium citrates). Contains a source of phenylalanine.",
+          "labels": "Contains a source of phenylalanine",
+          "labels_tags": [
+            "en:contains-a-source-of-phenylalanine"
+          ],
           "last_modified_t": 1795028768,
+          "manufacturing_places": "",
           "nutriments": {
             "added-sugars": 0,
             "added-sugars_100g": 0,
@@ -425,6 +501,8 @@
           "nutrition_data": "on",
           "nutrition_data_per": "100ml",
           "nutrition_data_prepared_per": "100g",
+          "origins": "Portugal",
+          "packaging_text": "",
           "product_name": "Coca-Cola Zero",
           "product_name_en": "Coca-Cola Zero",
           "product_quantity": 330,
@@ -432,6 +510,7 @@
           "quantity": "330 ml",
           "serving_quantity_unit": "ml",
           "serving_size": "330 ml",
+          "stores": "",
           "traces_tags": []
         },
         "result": {
@@ -442,9 +521,155 @@
         "status": "success",
         "warnings": []
       },
-      "sourceUrl": "https://world.openfoodfacts.org/api/v3/product/5000112519945?fields=code%2Cproduct_name%2Cproduct_name_en%2Cbrands%2Cquantity%2Cserving_size%2Cnutrition_data_per%2Cnutriments%2Cingredients_text%2Cingredients_text_en%2Callergens_tags%2Ctraces_tags%2Ccountries_tags%2Cimage_front_small_url%2Clast_modified_t%2Cproduct_quantity_unit%2Cserving_quantity_unit&lc=en&cc=ca",
-      "sha256": "cc98479328f149d8c76e967c704c3edf714862edb79213c33255c83692a997dd",
-      "capturedAt": "2026-11-23T05:20:40.293008Z"
+      "sourceUrl": "https://world.openfoodfacts.org/api/v3/product/5000112519945?fields=code%2Cproduct_name%2Cproduct_name_en%2Cbrands%2Cquantity%2Cserving_size%2Cnutrition_data_per%2Cnutriments%2Cingredients_text%2Cingredients_text_en%2Callergens_tags%2Ctraces_tags%2Ccountries_tags%2Ccategories%2Ccategories_tags%2Clabels%2Clabels_tags%2Corigins%2Cmanufacturing_places%2Cstores%2Cpackaging_text%2Cpackaging%2Cimage_front_small_url%2Cimage_front_url%2Cimage_ingredients_url%2Cimage_nutrition_url%2Clast_modified_t%2Cproduct_quantity_unit%2Cserving_quantity_unit&lc=en&cc=ca",
+      "sha256": "523eaf2366d9ac3834913d5739d025490059ef54c7bd98ffd796269b26887fc9",
+      "capturedAt": "2026-12-18T03:08:58.318398Z"
+    },
+    {
+      "raw": {
+        "code": "8000500227848",
+        "errors": [],
+        "product": {
+          "allergens_tags": [
+            "en:gluten",
+            "en:milk",
+            "en:nuts",
+            "en:soybeans"
+          ],
+          "brands": "Nutella, Nutella b-ready",
+          "categories": "Biscuits, Chocolate candies, fr:Chocolade, fr:Koek, fr:Koekjes met chocolade, fr:Snoep",
+          "categories_tags": [
+            "en:snacks",
+            "en:sweet-snacks",
+            "en:biscuits-and-cakes",
+            "en:biscuits-and-crackers",
+            "en:cocoa-and-its-products",
+            "en:confectioneries",
+            "en:biscuits",
+            "en:chocolate-candies",
+            "fr:Chocolade",
+            "fr:Koek",
+            "fr:Koekjes met chocolade",
+            "fr:Snoep"
+          ],
+          "code": "8000500227848",
+          "countries_tags": [
+            "en:france",
+            "en:germany",
+            "en:italy",
+            "en:morocco",
+            "en:netherlands",
+            "en:united-kingdom"
+          ],
+          "image_front_small_url": "https://images.openfoodfacts.org/images/products/800/050/022/7848/front_en.455.200.jpg",
+          "image_front_url": "https://images.openfoodfacts.org/images/products/800/050/022/7848/front_en.455.400.jpg",
+          "image_ingredients_url": "https://images.openfoodfacts.org/images/products/800/050/022/7848/ingredients_en.456.400.jpg",
+          "image_nutrition_url": "https://images.openfoodfacts.org/images/products/800/050/022/7848/nutrition_en.457.400.jpg",
+          "ingredients_text": "Pâte à tartiner aux NOISETTES et au cacao 81,5% (sucre, huile de palme, NOISETTES 13%**, LAIT écrémé en poudre 8,7%**, cacao maigre 7,4%**, émulsifiants: lécithines [SOJA]; vanilline), farine de FROMENT 16%, levure de bière, extrait de malt d'ORGE, sel, LAIT écrémé en poudre, émulsifiants : lécithines [SOJA]; protéines de FROMENT, protéines de LAIT. **Correspond à 10,6% de noisettes, 7% de lait écrémé en poudre et 6% de cacao maigre dans le produit fini.",
+          "ingredients_text_en": "_Hazelnut_ spread with cocoa 81.5% (sugar, palm oil, _hazelnuts_ 13%, skimmed _milk_ powder 8.7%, fat-reduced cocoa 7.4%, emulsifier (lecithin (_soya_)), vanillin), _wheat_ flour, baker's yeast, powdered _barley_'s malt extract, salt, skimmed _milk_ powder, emulsifier (lecithin (_soya_)), _wheat_ proteins, whey proteins (_milk_), water.",
+          "labels": "Vegetarian, No artificial colours and preservatives, fr:B-ready",
+          "labels_tags": [
+            "en:vegetarian",
+            "en:no-artificial-colors",
+            "en:no-artificial-preservatives",
+            "en:no-artificial-colours-and-preservatives",
+            "fr:B-ready"
+          ],
+          "last_modified_t": 1797418148,
+          "manufacturing_places": "",
+          "nutriments": {
+            "added-sugars": 32.37,
+            "added-sugars_100g": 32.37,
+            "added-sugars_modifier": "~",
+            "added-sugars_serving": 7.12,
+            "added-sugars_unit": "g",
+            "added-sugars_value": 32.37,
+            "carbohydrates": 60.7,
+            "carbohydrates_100g": 60.7,
+            "carbohydrates_serving": 13.4,
+            "carbohydrates_unit": "g",
+            "carbohydrates_value": 60.7,
+            "energy": 2177,
+            "energy-kcal": 521,
+            "energy-kcal_100g": 521,
+            "energy-kcal_serving": 115,
+            "energy-kcal_unit": "kcal",
+            "energy-kcal_value": 521,
+            "energy-kj": 2177,
+            "energy-kj_100g": 2177,
+            "energy-kj_serving": 479,
+            "energy-kj_unit": "kJ",
+            "energy-kj_value": 2177,
+            "energy_100g": 2177,
+            "energy_serving": 479,
+            "energy_unit": "kJ",
+            "energy_value": 2177,
+            "fat": 27,
+            "fat_100g": 27,
+            "fat_serving": 5.94,
+            "fat_unit": "g",
+            "fat_value": 27,
+            "fruits-vegetables-legumes-estimate-from-ingredients_100g": 0,
+            "fruits-vegetables-nuts-estimate-from-ingredients_100g": 13,
+            "nova-group": 4,
+            "nova-group_100g": 4,
+            "nova-group_serving": 4,
+            "nova-group_unit": "",
+            "nova-group_value": 4,
+            "proteins": 7.2,
+            "proteins_100g": 7.2,
+            "proteins_serving": 1.58,
+            "proteins_unit": "g",
+            "proteins_value": 7.2,
+            "salt": 0.559,
+            "salt_100g": 0.559,
+            "salt_serving": 0.123,
+            "salt_unit": "g",
+            "salt_value": 0.559,
+            "saturated-fat": 9.5,
+            "saturated-fat_100g": 9.5,
+            "saturated-fat_serving": 2.09,
+            "saturated-fat_unit": "g",
+            "saturated-fat_value": 9.5,
+            "sodium": 0.2236,
+            "sodium_100g": 0.2236,
+            "sodium_modifier": "~",
+            "sodium_serving": 0.0492,
+            "sodium_unit": "g",
+            "sodium_value": 0.2236,
+            "sugars": 47.1,
+            "sugars_100g": 47.1,
+            "sugars_serving": 10.4,
+            "sugars_unit": "g",
+            "sugars_value": 47.1
+          },
+          "nutrition_data": "on",
+          "nutrition_data_per": "100g",
+          "nutrition_data_prepared_per": "100g",
+          "origins": "Italy",
+          "packaging": "Plastic, Pp-polypropylene, Cardboard, Non-corrugated cardboard, Green dot, Kunststoff-Folie, Papp-Schachtel, en:card-box",
+          "packaging_text": "Film plastique à jeter, boîte carton à recycler",
+          "product_name": "Biscuits NUTELLA B-ready Noisettes et Cacao x6 - 132g",
+          "product_name_en": "Nutella B-ready",
+          "product_quantity": 132,
+          "product_quantity_unit": "g",
+          "quantity": "132 g",
+          "serving_quantity_unit": "g",
+          "serving_size": "1 portion (22 g)",
+          "stores": "Ah",
+          "traces_tags": []
+        },
+        "result": {
+          "id": "product_found",
+          "lc_name": "Product found",
+          "name": "Product found"
+        },
+        "status": "success",
+        "warnings": []
+      },
+      "sourceUrl": "https://world.openfoodfacts.org/api/v3/product/8000500227848?fields=code%2Cproduct_name%2Cproduct_name_en%2Cbrands%2Cquantity%2Cserving_size%2Cnutrition_data_per%2Cnutriments%2Cingredients_text%2Cingredients_text_en%2Callergens_tags%2Ctraces_tags%2Ccountries_tags%2Ccategories%2Ccategories_tags%2Clabels%2Clabels_tags%2Corigins%2Cmanufacturing_places%2Cstores%2Cpackaging_text%2Cpackaging%2Cimage_front_small_url%2Cimage_front_url%2Cimage_ingredients_url%2Cimage_nutrition_url%2Clast_modified_t%2Cproduct_quantity_unit%2Cserving_quantity_unit&lc=en&cc=ca",
+      "sha256": "774188f8bf08655c3fd5f88ff772411963745da4d7064a6f0bd172d9e8da6da5",
+      "capturedAt": "2026-12-18T03:09:05.624462Z"
     }
   ]
 }

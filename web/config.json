@@ -1,6 +1,6 @@
 {
   "maxProducts": 4,
-  "exampleBarcodes": ["069000019832", "04963406", "5000112519945"],
+  "exampleBarcodes": ["069000019832", "04963406", "5000112519945", "8000500227848"],
   "initialBarcodes": ["069000019832", "04963406"],
   "requestIntervalMs": 5000,
   "requestsPerMinute": 12

@@ -81,6 +81,12 @@ def main():
                 assert page.locator('.product-card').count()==expected
                 assert f'{expected} of {config["maxProducts"]}' in page.locator('#capacity').inner_text()
                 assert page.locator('#nutrition-head a').count()==expected
+                assert page.locator('#focus-list button').count()==expected
+                if expected>=2:
+                    page.locator('#focus-list button').nth(1).click()
+                    assert page.locator('#focus-list button').nth(1).get_attribute('aria-pressed')=='true'
+                    page.locator('#focus-nutrient').select_option('sugars')
+                    assert page.locator('#focus-list button').nth(1).get_attribute('aria-pressed')=='true'
                 assert page.locator('#nutrition-head a').first.get_attribute('href').startswith('https://world.openfoodfacts.org/product/')
                 assert page.locator('#bar-note').is_visible()==(page.locator('.amount-track').count()>0)
                 page.set_viewport_size({'width':320,'height':800})
@@ -98,6 +104,7 @@ def main():
                 page.locator('#basis').select_option('serving')
                 if expected:
                     assert page.locator('.label-details').first.evaluate('(node)=>node.open')
+                assert not page.locator('#focus-list .difference').count()
                 assert not page.locator('#bar-note').is_visible() and not page.locator('.amount-track').count()
                 if expected: assert 'serving' in page.locator('#basis-note').inner_text().lower()
                 page.locator('#basis').select_option('per100')

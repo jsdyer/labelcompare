@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 222">
+  <defs>
+    <pattern id="bar" width="14" height="22" patternUnits="userSpaceOnUse">
+      <path fill="#163d36" d="M0 0h3v22H0zm5 0h1v22H5zm3 0h2v22H8zm4 0h1v22h-1z"/>
+    </pattern>
+    <g id="sprig" fill="#ffe1a1" stroke="#163d36" stroke-width="1.6">
+      <path d="M0 58V7M0 17Q-12 8 0-3Q12 8 0 17ZM0 31Q-16 29-14 14Q-1 15 0 31ZM0 31Q16 29 14 14Q1 15 0 31ZM0 46Q-16 44-14 29Q-1 30 0 46ZM0 46Q16 44 14 29Q1 30 0 46Z"/>
+    </g>
+  </defs>
+  <ellipse cx="252" cy="199" rx="226" ry="10" fill="#153e37" opacity=".13"/>
+  <g stroke="#163d36" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M53 119Q90 43 164 65Q189 14 269 49Q349 1 388 93Q452 83 462 156" fill="#ffdb85" stroke="none"/>
+    <!-- Folded cereal box with oat stalks -->
+    <g transform="translate(156 19) rotate(-5 55 92)">
+      <path fill="#d45127" d="M99 10L128 0V170L99 181Z"/>
+      <path fill="#ffcb71" d="M0 10L30 0H128L99 10Z"/>
+      <path fill="#f69939" d="M0 10H99V181H0Z"/>
+      <path fill="#fff6da" d="M2 17H97V23H2Z M2 30H97V48H2Z M2 142H97V148H2Z M2 154H97V179H2Z" stroke="none"/>
+      <circle cx="50" cy="94" r="38" fill="#0a7261"/>
+      <path d="M47 112L35 80M53 112L66 80" stroke-width="1.6" stroke="#ffe1a1"/>
+      <use href="#sprig" transform="translate(50 63)"/>
+      <use href="#sprig" transform="translate(28 81) rotate(-24) scale(.67)"/>
+      <use href="#sprig" transform="translate(72 81) rotate(24) scale(.67)"/>
+      <path d="M19 38H79M108 24L119 20M108 31L119 27M108 38L119 34M108 45L119 41" stroke-width="2.2"/>
+      <path d="M108 126L120 122V156L108 160Z" fill="#fff6da" stroke-width="2"/>
+      <path d="M108 132L120 128M108 139L120 135M108 148L120 144M108 155L120 151" stroke-width="1.6"/>
+    </g>
+    <!-- Blue drink carton -->
+    <g transform="translate(285 55) rotate(3 49 80)">
+      <path d="M12 42L33 11H112L94 42Z" fill="#b4e4ed"/>
+      <path d="M33 1H112V11H33Z" fill="#fff8dc"/>
+      <path d="M94 42L112 11L126 38V137L94 148Z" fill="#3886ae"/>
+      <path d="M112 11V35L124 39M112 35L95 42" fill="none" stroke-width="2"/>
+      <path d="M12 42H94V148H12Z" fill="#76c6db"/>
+      <path d="M14 101Q39 87 62 106T92 101V146H14Z" fill="#fffbed" stroke="none"/>
+      <path d="M53 55C50 65 36 77 36 87A17 17 0 0 0 70 87C70 77 57 65 53 55Z" fill="#fffbed"/>
+      <path d="M43 88Q44 95 50 96M29 120H76M37 128H68" fill="none"/>
+      <path d="M101 54L120 48V119L101 125Z" fill="#fff8dc" stroke-width="1.8"/>
+      <path d="M105 60L116 56M105 65L116 61M105 70L116 66M105 81L116 77M105 87L116 83M105 100L116 96M105 109L116 105M105 115L116 111" stroke-width="1.7"/>
+      <ellipse cx="52" cy="25" rx="12" ry="7" fill="#fffbed"/>
+    </g>
+    <!-- Jar with a printed tomato label -->
+    <g transform="translate(77 78)">
+      <path fill="#cc382c" d="M14 12H72V23Q85 31 85 46V109Q85 122 70 122H15Q0 122 0 109V46Q0 31 14 23Z"/>
+      <path fill="#0c775b" d="M10 2Q10 0 14 0H72Q76 0 76 2V15H10Z"/>
+      <path d="M18 5V11M25 5V11M32 5V11M39 5V11M46 5V11M53 5V11M60 5V11M67 5V11" stroke-width="2"/>
+      <path d="M11 41Q13 34 20 31M24 24H49" stroke="#ffcab9" fill="none"/>
+      <path d="M0 50H85V104H0Z" fill="#fffbed"/>
+      <path fill="#f65637" d="M43 66C14 48 13 98 43 95C73 98 73 48 43 66Z" stroke-width="2"/>
+      <path fill="#469655" d="M43 66L31 60L40 61L43 54L46 61L57 60L48 66L53 71L43 68L34 71L38 66Z" stroke-width="1.6"/>
+    </g>
+    <!-- Barcode on a tin -->
+    <g transform="translate(207 96)">
+      <path d="M0 8Q0 0 42 0T84 8V98Q82 108 42 108T0 98Z" fill="#86bb78"/>
+      <ellipse cx="42" cy="8" rx="42" ry="8" fill="#e0ebce"/>
+      <ellipse cx="42" cy="8" rx="30" ry="4" fill="none" stroke-width="1.3"/>
+      <path d="M0 26Q42 33 84 26V86Q42 93 0 86Z" fill="#fffbdf"/>
+      <path d="M13 46H71V73H13Z" fill="url(#bar)" stroke="none"/>
+      <path d="M16 39H68M19 80H65" stroke-width="2"/>
+      <path d="M1 94Q42 102 83 94" fill="none" stroke-width="1.8"/>
+    </g>
+    <!-- Apple -->
+    <path d="M414 150C383 129 365 159 384 190Q397 208 414 201Q440 212 451 179C460 153 442 133 414 150Z" fill="#e74d39"/>
+    <path d="M414 151Q413 132 425 124M414 140Q387 144 383 120Q407 118 414 140Z" fill="#2a9a59"/>
+    <path d="M389 169Q388 158 399 156" fill="none" stroke="#ffcfac" stroke-width="5"/>
+    <path d="M62 61L77 69M88 40L97 55M118 32L119 47M431 90L447 76M445 105L465 103" fill="none" stroke="#bd4028" stroke-width="4"/>
+    <path d="M34 199H476M14 199H23M486 199H496M75 210H304M330 210H390" fill="none"/>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {comparisonBars,formatAmount,barcode,identity,normalize,NUTRIENTS,visibleNutrients,amount,basisUnit,comparisonNote,validateConfig,validateReceipt,csv,productURL} from '../web/model.mjs';
+import {nutrientDifference,comparisonBars,formatAmount,barcode,identity,normalize,NUTRIENTS,visibleNutrients,amount,basisUnit,comparisonNote,validateConfig,validateReceipt,csv,productURL} from '../web/model.mjs';
 const fixture=JSON.parse(readFileSync(new URL('../web/data/examples.json',import.meta.url)));
 const config=JSON.parse(readFileSync(new URL('../web/config.json',import.meta.url)));
 const base=()=>({status:'success',product:{code:'12345678',product_name:'Test food',serving_size:'30 g',product_quantity_unit:'g',nutriments:{fat_100g:0,fat_serving:0,sodium_100g:.2}}});
@@ -49,4 +49,19 @@ test('compact units and identical serving descriptions are handled explicitly',(
 test('blank serving descriptions never unlock per-serving values', ()=>{
   const p=normalize({product:{code:'12345678',serving_size:'   ',nutriments:{fat_serving:5}}});
   assert.equal(amount(p,{id:'fat'},'serving'),null);
+});
+
+test('differences keep a real zero and exclude missing, qualified or mismatched values',()=>{
+  const n=NUTRIENTS.find(n=>n.id==='sodium');
+  const record=(per100,basisUnit='mL',modifier='')=>({basisUnit,nutrients:{sodium:{per100,modifier}}});
+  const diff=(a,b)=>nutrientDifference(a,b,n,'per100');
+  assert.deepEqual(diff(record(.01),record(0)),{difference:10});
+  assert.deepEqual(diff(record(0),record(.01)),{difference:-10});
+  assert.deepEqual(diff(record(0),record(0)),{difference:0});
+  assert.equal(diff(record(1),record(null)).reason,'Reference missing');
+  assert.equal(diff(record(null),record(1)).reason,'Missing amount');
+  assert.equal(diff(record(1),record(2,'g')).reason,'Different units');
+  assert.equal(diff(record(1,null),record(2)).reason,'Unit unknown');
+  assert.equal(diff(record(1),record(2,'mL','<')).reason,'Qualified amount');
+  assert.equal(nutrientDifference(record(1),record(2),n,'serving').reason,'Serving amounts only');
 });

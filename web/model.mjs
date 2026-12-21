@@ -74,6 +74,19 @@ export function formatAmount(value) {
   if (value===null) return 'Not reported';
   return (value>0 && value<0.01 ? small : regular).format(value);
 }
+// A signed difference is only meaningful for two exact, comparable records.
+export function nutrientDifference(item,reference,nutrient,basis) {
+  if (basis!=='per100') return {reason:'Serving amounts only'};
+  const value=amount(item,nutrient,basis);
+  const start=amount(reference,nutrient,basis);
+  if (value===null) return {reason:'Missing amount'};
+  if (start===null) return {reason:'Reference missing'};
+  if (!item.basisUnit || !reference.basisUnit) return {reason:'Unit unknown'};
+  if (item.basisUnit!==reference.basisUnit) return {reason:'Different units'};
+  if (item.nutrients[nutrient.id].modifier || reference.nutrients[nutrient.id].modifier)
+    return {reason:'Qualified amount'};
+  return {difference:value-start};
+}
 export function comparisonBars(products,nutrient,basis) {
   if (basis!=='per100') return null;
   const values=products.map(p=>amount(p,nutrient,basis));

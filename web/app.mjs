@@ -1,5 +1,5 @@
 import {connectSecondSource} from './second-source.mjs';
-import {comparisonBars,visibleNutrients,barcode,identity,normalize,amount,formatAmount,comparisonNote,validateConfig,productURL,csv,validateReceipt} from './model.mjs';
+import {nutrientDifference,comparisonBars,visibleNutrients,barcode,identity,normalize,amount,formatAmount,comparisonNote,validateConfig,productURL,csv,validateReceipt} from './model.mjs';
 const $=id=>document.getElementById(id);
 let config,records=[],examples=[],busy=false,requestTimes=[];
 const cache=new Map();
@@ -10,7 +10,7 @@ function date(value){if(!value)return 'Not recorded';return new Intl.DateTimeFor
 function link(text,url){const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function product(record){return normalize(record.raw,record.capturedAt,record.origin||'saved');}
-function add(record){second.reset();const p=product(record),key=identity(p.code);const existing=records.findIndex(r=>identity(product(r).code)===key);if(existing>=0)records[existing]=record;else{if(records.length>=config.maxProducts)throw new Error(`Your desk holds ${config.maxProducts} labels. Remove one to add another.`);records.push(record);}render();return p;}
+function add(record){second.reset();const p=product(record),key=identity(p.code);const existing=records.findIndex(r=>identity(product(r).code)===key);if(existing>=0)records[existing]=record;else{if(records.length>=config.maxProducts)throw new Error(`Your basket holds ${config.maxProducts} labels. Remove one to add another.`);records.push(record);}render();return p;}
 function tagList(values,empty){const node=el('div',undefined,'tag-list');if(values.length)values.forEach(v=>node.append(el('span',v,'tag')));else node.append(el('span',empty,'unknown'));return node;}
 function renderLabels(products){
   $('label-summary').hidden=!products.length;
@@ -35,15 +35,68 @@ function renderLabels(products){
     $('label-body').append(row);
   }
 }
+let referenceCode;
+function showFocus(products,basis) {
+  const select=$('focus-nutrient');
+  const current=select.value || 'sodium';
+  const nutrients=visibleNutrients(products);
+  select.replaceChildren(...nutrients.map(n=>new Option(n.name,n.id)));
+  const nutrient=nutrients.find(n=>n.id===current) || nutrients[0];
+  select.value=nutrient.id;
+  const list=$('focus-list');
+  list.replaceChildren();
+  const reference=products.find(p=>p.code===referenceCode) || products[0];
+  referenceCode=reference?.code;
+  const serving=basis==='serving';
+  $('focus-help').textContent=!reference ? 'Add a label to start comparing.'
+    : serving ? 'Check each serving size. Switch to 100 g or 100 mL to compare differences.'
+    : products.length<2 ? 'Add another product to compare amounts.'
+    : 'Select a label as your reference. Differences use unrounded values with matching units and no qualifiers.';
+  for(const p of products) {
+    const value=amount(p,nutrient,basis);
+    const amountText=value===null ? 'Not reported'
+      : p.nutrients[nutrient.id].modifier+formatAmount(value)+' '+nutrient.unit;
+    const row=el(serving?'div':'button',undefined,'focus-row');
+    const name=el('span',p.name,'focus-name');
+    name.append(el('small',p.code));
+    const quantity=el('span',amountText,'focus-value');
+    const portion=serving ? (p.serving || 'No serving size')
+      : p.basisUnit ? 'per 100 '+p.basisUnit : '100 g/mL · unit unknown';
+    quantity.append(el('small',portion));
+    row.append(name,quantity);
+    if(!serving) {
+      row.type='button';
+      row.setAttribute('aria-pressed',String(p===reference));
+      const {reason,difference}=nutrientDifference(p,reference,nutrient,basis);
+      const delta=p===reference ? 'Reference' : reason ||
+        (difference===0 ? 'Same amount' :
+          formatAmount(Math.abs(difference))+' '+nutrient.unit+(difference>0?' more':' less'));
+      row.append(el('span',delta,'difference'));
+      row.onclick=()=>{
+        referenceCode=p.code;
+        showFocus(products,basis);
+        list.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      };
+    }
+    list.append(row);
+  }
+}
+$('focus-nutrient').onchange=()=>showFocus(records.map(product),$('basis').value);
 function render(){
   const products=records.map(product),basis=$('basis').value;
   $('capacity').textContent=`${products.length} of ${config.maxProducts} comparison slots`;
   $('basis-note').textContent=products.length?comparisonNote(products,basis):'Add a barcode, choose a saved label, or open one of your receipts.';
+  showFocus(products,basis);
+  for (const button of $('examples').children) {
+    const present=products.some(p=>identity(p.code)===identity(button.dataset.example));
+    button.classList.toggle('in-basket',present);
+    button.title=present?'Already in basket. Reload the saved label.':'Add to basket';
+  }
   renderLabels(products);
   const expanded=new Set([...document.querySelectorAll('.product-card details[open]')].map(n=>n.closest('.product-card').dataset.barcode));
   $('import-json').disabled=busy;
   $('products').replaceChildren();
-  if(!products.length)$('products').append(el('p','Your comparison desk is empty. Any food barcode supported by Open Food Facts can be added.','empty'));
+  if(!products.length)$('products').append(el('p','Your basket is empty. Any food barcode supported by Open Food Facts can be added.','empty'));
   for(const p of products){
     const card=el('article',undefined,'product-card');card.dataset.barcode=p.code;
     const top=el('div',undefined,'card-top');top.append(el('span',p.origin==='live'?'Live lookup':p.origin==='imported'?'Imported receipt':'Saved label','origin'));
@@ -92,7 +145,7 @@ async function lookup(value,refresh=false){
   if(busy)return;
   try{
     const code=barcode(value),key=identity(code);const exists=records.some(r=>identity(product(r).code)===key);
-    if(!exists&&records.length>=config.maxProducts)throw new Error(`Your desk holds ${config.maxProducts} labels. Remove one to add another.`);
+    if(!exists&&records.length>=config.maxProducts)throw new Error(`Your basket holds ${config.maxProducts} labels. Remove one to add another.`);
     if(!refresh&&cache.has(key)){const p=add(cache.get(key));message(`${p.name} added from this tab’s lookup cache.`);return;}
     const now=Date.now();requestTimes=requestTimes.filter(t=>now-t<60000);
     if(requestTimes.length>=config.requestsPerMinute)throw new Error('The request budget for this minute is used. Wait a minute before another lookup.');
@@ -115,9 +168,9 @@ async function main(){
   examples=validateReceipt(data,1000).map(r=>({...r,origin:'saved'}));
   for(const code of config.exampleBarcodes){const record=examples.find(r=>identity(product(r).code)===identity(code));const b=el('button',record?product(record).name:code);b.type='button';b.dataset.example=code;b.onclick=()=>{try{if(record){const p=add(record);message(`${p.name} added from the dated saved labels.`);}else lookup(code);}catch(e){message(e.message,true);}};$('examples').append(b);}
   for(const code of config.initialBarcodes){const record=examples.find(r=>identity(product(r).code)===identity(code));if(record)add(record);}
-  $('examples-date').textContent='See each label for its date';render();message(`${records.length} saved labels loaded. Enter any barcode to make your own comparison.`);
+  $('examples-date').textContent='Dates on each label';render();message(`${records.length} saved labels loaded.`);
   $('lookup-form').onsubmit=e=>{e.preventDefault();lookup($('barcode').value);};$('basis').onchange=render;
-  $('clear').onclick=()=>{records=[];$('check-code').value='';second.reset();render();message('Label desk cleared. Receipt history below is separate and unchanged.');};
+  $('clear').onclick=()=>{records=[];$('check-code').value='';second.reset();render();message('Basket cleared. Your purchase history is unchanged.');};
   $('export-json').onclick=()=>download('labelcompare-receipt.json',JSON.stringify({schemaVersion:1,tool:'labelcompare',exportedAt:new Date().toISOString(),basis:$('basis').value,attribution:'Open Food Facts contributors',dataLicense:'https://opendatacommons.org/licenses/odbl/1-0/',records:records.map(({raw,capturedAt})=>({raw,capturedAt}))},null,2),'application/json');
   $('export-csv').onclick=()=>download('labelcompare-nutrition.csv',csv(records.map(product),$('basis').value),'text/csv;charset=utf-8');
   $('import-json').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>10000000)throw new Error('Receipt exceeds the 10 MB import limit.');const data=JSON.parse(await file.text());const imported=validateReceipt(data,config.maxProducts);second.reset();records=imported.map(r=>({raw:r.raw,capturedAt:r.capturedAt,origin:'imported'}));if(['per100','serving'].includes(data.basis))$('basis').value=data.basis;render();message(`${records.length} receipt labels opened locally.`);}catch(err){message(err.message,true);}finally{e.target.value='';}};
